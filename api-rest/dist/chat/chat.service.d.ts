@@ -1,0 +1,42 @@
+import User from '../users/entities/user.entity';
+import { Repository } from 'typeorm';
+import { Messages } from './entities/messages.entity';
+import { Member } from './entities/member.entity';
+import { Rooms } from './entities/rooms.entity';
+import { Relations } from '../users/entities/relations.entity';
+export declare class ChatService {
+    private readonly userRepository;
+    private readonly messagesRepository;
+    private readonly roomsRepository;
+    private readonly memberRepository;
+    private readonly relationsRepository;
+    constructor(userRepository: Repository<User>, messagesRepository: Repository<Messages>, roomsRepository: Repository<Rooms>, memberRepository: Repository<Member>, relationsRepository: Repository<Relations>);
+    getAllRooms(): Promise<any[]>;
+    getRoomByTag(roomtag: string): Promise<any>;
+    createRoom(body: any): Promise<false | {
+        room: Rooms;
+        creator: Member;
+    }>;
+    createGlobalRoom(): Promise<false | User[]>;
+    createMyFriendsRoom(body: any): Promise<false | Relations[]>;
+    checkIfMember(body: any): Promise<boolean>;
+    joinRoom(body: any): Promise<any>;
+    editRoom(body: any): Promise<boolean>;
+    getActiveRoom(id: any): Promise<any>;
+    adminizer(body: any): Promise<boolean>;
+    setPassword(body: any): Promise<false | Rooms | "action required">;
+    leaveRoom(body: any): Promise<boolean>;
+    roomInvitation(body: any): Promise<false | Relations>;
+    checkRoomInvitation(body: any): Promise<Relations[]>;
+    acceptOneRoomInvitation(body: any): Promise<boolean | Relations>;
+    blockMember(body: any): Promise<false | Member>;
+    unblockMember(body: any): Promise<false | Member>;
+    muteMember(body: any): Promise<false | Member | "Already blocked">;
+    checkMute(body: any): Promise<boolean>;
+    unmuteMember(body: any): Promise<false | Member>;
+    saveMessage(body: any): Promise<false | Messages>;
+    getRoomMessages(body: any): Promise<false | Messages[]>;
+    findAll(): string;
+    findOne(id: number): string;
+    remove(id: number): string;
+}

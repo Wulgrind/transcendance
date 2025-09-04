@@ -1,0 +1,32 @@
+import { Repository } from 'typeorm';
+import User from './entities/user.entity';
+import { Relations } from './entities/relations.entity';
+export declare class UsersService {
+    userRepository: Repository<User>;
+    relationsRepository: Repository<Relations>;
+    constructor(userRepository: Repository<User>, relationsRepository: Repository<Relations>);
+    getAllUsers(): Promise<User[]>;
+    getUserById(id: number): Promise<User>;
+    getUserByUsername(username: string): Promise<User>;
+    addUser(user: User): Promise<User>;
+    setRegister(id: number): Promise<any>;
+    updateNickname(id: number, nickname: string): Promise<any>;
+    updateAvatar(id: number, image: string): Promise<any>;
+    getAvatar(id: number): Promise<any>;
+    updateToken(Token: string, userId: number): Promise<any>;
+    setTwoFactorAuthenticationSecret(secret: string, userId: number): Promise<import("typeorm").UpdateResult>;
+    turnOnTwoFactorAuthentication(userId: number): Promise<import("typeorm").UpdateResult>;
+    sendFriendshipRequest(body: any): Promise<string | true>;
+    checkFriendshipRequest(body: any): Promise<Relations[]>;
+    acceptOneFrienshipRequest(body: any): Promise<false | Relations>;
+    acceptAllFriendshipRequest(body: any): Promise<Relations[]>;
+    displayMyFriendshipRequest(body: any): Promise<Relations[]>;
+    deleteOneFriendship(body: any): Promise<void>;
+    getAllMyFriendships(body: any): Promise<Relations[]>;
+    blockUser(body: any): Promise<Relations[]>;
+    unBlockUser(body: any): Promise<Relations[]>;
+    getAllMyBlockedUser(body: any): Promise<Relations[]>;
+    muteUser(body: any): Promise<Relations[]>;
+    unmuteUser(body: any): Promise<Relations[]>;
+    getAllMyMutedUser(body: any): Promise<Relations[]>;
+}
